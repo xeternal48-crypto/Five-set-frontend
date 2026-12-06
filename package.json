@@ -1,5 +1,5 @@
 {
-  "name": "scout-off-frontend",
+  "name": "five-set-frontend",
   "version": "0.1.0",
   "private": true,
   "workspaces": [
@@ -160,3 +160,4 @@
     ]
   }
 }
+

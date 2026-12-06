@@ -70,19 +70,19 @@ cargo install stellar-cli --locked
 
 ### 1. Clone repositories
 
-The contracts live in a separate `scout-off-contracts` repository, expected as a sibling directory.
+The contracts live in a separate `five-set-contracts` repository, expected as a sibling directory.
 
 ```bash
-git clone https://github.com/scout-off/scout-off-frontend.git
-git clone https://github.com/scout-off/scout-off-contracts.git
+git clone https://github.com/five-set/five-set-frontend.git
+git clone https://github.com/five-set/five-set-contracts.git
 ```
 
 Your directory layout should be:
 
 ```
 projects/
-├── scout-off-frontend/
-└── scout-off-contracts/
+├── five-set-frontend/
+└── five-set-contracts/
 ```
 
 ### 2. Install frontend dependencies
@@ -90,7 +90,7 @@ projects/
 The project pins its Node.js version in `.nvmrc` (currently `24`). If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use` in the project root to switch to the pinned version automatically. If you don't have that version installed yet, run `nvm install` instead — it will read `.nvmrc` and install the correct version for you.
 
 ```bash
-cd scout-off-frontend
+cd five-set-frontend
 # Switch to (or install) the pinned Node version from .nvmrc:
 nvm use        # or: nvm install
 npm install
@@ -150,7 +150,7 @@ echo "SEP10_HOME_DOMAIN=localhost:3000" >> .env.local
 
 > `scripts/validate-env.js` only checks that variables are declared in `.env.example`; it does not currently verify these secrets have values, so double-check them manually.
 
-**SEP-10 origin allow-list:** `SEP10_ALLOWED_ORIGINS` can be left blank for local dev — `app/api/auth/sep10/route.ts` falls back to `http://<NEXT_PUBLIC_DOMAIN>` (default `http://localhost:3000`) when `NODE_ENV !== 'production'`. It **must** be set before deploying to any non-local environment: a comma-separated list of full origins allowed to call the SEP-10 POST endpoint, e.g. `SEP10_ALLOWED_ORIGINS=https://scoutoff.app,https://www.scoutoff.app`. In production, if this (and `NEXT_PUBLIC_BASE_URL`, honored as a convenience single-origin entry) are both unset, the route fails closed with `403` rather than trusting the request's own `Host` header.
+**SEP-10 origin allow-list:** `SEP10_ALLOWED_ORIGINS` can be left blank for local dev — `app/api/auth/sep10/route.ts` falls back to `http://<NEXT_PUBLIC_DOMAIN>` (default `http://localhost:3000`) when `NODE_ENV !== 'production'`. It **must** be set before deploying to any non-local environment: a comma-separated list of full origins allowed to call the SEP-10 POST endpoint, e.g. `SEP10_ALLOWED_ORIGINS=https://FiveSet.app,https://www.FiveSet.app`. In production, if this (and `NEXT_PUBLIC_BASE_URL`, honored as a convenience single-origin entry) are both unset, the route fails closed with `403` rather than trusting the request's own `Host` header.
 
 ### 4. Create and fund a Stellar testnet account
 
@@ -178,16 +178,16 @@ This deposits 10,000 testnet XLM into your account.
 ### 5. Build and deploy smart contracts
 
 ```bash
-cd ../scout-off-contracts
+cd ../five-set-contracts
 
 # Build optimized WASM
 cargo build --target wasm32-unknown-unknown --release
 stellar contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/scout_off.wasm
+  --wasm target/wasm32-unknown-unknown/release/five_set.wasm
 
 # Deploy to testnet
 stellar contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/scout_off.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/five_set.optimized.wasm \
   --source deployer \
   --network testnet
 ```
@@ -241,7 +241,7 @@ If you don't have the backend running, you can still browse the UI and interact 
 ### 9. Start the frontend
 
 ```bash
-cd scout-off-frontend
+cd five-set-frontend
 npm run dev
 ```
 
@@ -498,11 +498,11 @@ npm run lint
 
 ## Generated API client (`lib/generated/`)
 
-`lib/generated/apiTypes.ts` and `lib/generated/apiClient.ts` are generated from `openapi/scout-off-api.yaml` and committed. Do not edit them by hand.
+`lib/generated/apiTypes.ts` and `lib/generated/apiClient.ts` are generated from `openapi/five-set-api.yaml` and committed. Do not edit them by hand.
 
 When you change a route's request or response shape:
 
-1. Update `openapi/scout-off-api.yaml` to match the handler.
+1. Update `openapi/five-set-api.yaml` to match the handler.
 2. Regenerate both files with `npm run generate:api`. This fetches `openapi-typescript@7.4.4` and `tsx` through `npx`, because openapi-typescript peers on TypeScript 5 and would break `npm ci`. For a change to the runtime client itself, edit the template in `scripts/generate-api-client.ts`.
 3. Commit the spec and `lib/generated/` together.
 
@@ -575,7 +575,7 @@ Public player profiles (`app/[locale]/player/[id]`) previously rendered `<img>`/
 
 ## Versioned contract event schemas
 
-Contract events are decoded through the shared `@scoutoff/contract-events`
+Contract events are decoded through the shared `@FiveSet/contract-events`
 workspace package. `schema/v1.ts` owns the v1 topic symbols and payload
 decoders; both `packages/indexer` and `hooks/useContractEvents.ts` call that
 package instead of maintaining independent topic heuristics. Indexed rows
@@ -721,3 +721,4 @@ The `contract-integration` workflow (`.github/workflows/contract-integration.yml
 It also runs on direct pushes to `main` that touch the same paths, and can be triggered manually from the GitHub Actions UI.
 
 The WASM download is cached by its SHA-256 so subsequent CI runs skip the download as long as the pin hasn't changed.
+

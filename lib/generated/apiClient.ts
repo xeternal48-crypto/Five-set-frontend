@@ -1,11 +1,11 @@
 /**
  * ⚠️  AUTO-GENERATED — DO NOT EDIT BY HAND.
  *
- * Source: openapi/scout-off-api.yaml
+ * Source: openapi/five-set-api.yaml
  * Generator: scripts/generate-api-client.ts
  * Regenerate: npm run generate:api
  *
- * Typed client stubs for every operation defined in the ScoutOff OpenAPI spec.
+ * Typed client stubs for every operation defined in the FiveSet OpenAPI spec.
  * Request/response shapes are imported from lib/generated/apiTypes.ts, which
  * is also generated from the same spec, so both sides stay in sync.
  *
@@ -437,3 +437,4 @@ export function getAuditLog(query: AuditLogQuery = {}): Promise<AdminAuditQueryR
     `/api/admin/audit-log${qs ? `?${qs}` : ''}`,
   );
 }
+

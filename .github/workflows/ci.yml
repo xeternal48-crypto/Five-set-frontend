@@ -16,7 +16,7 @@ env:
   NEXT_PUBLIC_HORIZON_URL: https://horizon-testnet.stellar.org
   NEXT_PUBLIC_IPFS_GATEWAY: https://gateway.pinata.cloud/ipfs
   NEXT_PUBLIC_API_URL: http://localhost:4000
-  NEXT_PUBLIC_APP_URL: https://scoutoff.app
+  NEXT_PUBLIC_APP_URL: https://FiveSet.app
   NEXT_PUBLIC_STATUS_PAGE_URL: ''
   NEXT_PUBLIC_ADMIN_ADDRESS: ''
   PINATA_API_KEY: ci-placeholder
@@ -332,7 +332,7 @@ jobs:
           file: ./Dockerfile
           push: false
           load: true
-          tags: scout-off-frontend:ci
+          tags: five-set-frontend:ci
           build-args: |
             NEXT_PUBLIC_CONTRACT_ID=${{ env.NEXT_PUBLIC_CONTRACT_ID }}
             NEXT_PUBLIC_HORIZON_URL=${{ env.NEXT_PUBLIC_HORIZON_URL }}
@@ -346,7 +346,7 @@ jobs:
 
       # The indexer Dockerfile's build context is ./packages/indexer, but
       # the package depends on the sibling workspace package
-      # @scoutoff/contract-events (packages/contract-events), which is
+      # @FiveSet/contract-events (packages/contract-events), which is
       # private/unpublished and lives outside that context — so `npm
       # install` can't resolve it and `prebuild` (`npm run build --prefix
       # ../contract-events`) can't find its target. That's a pre-existing
@@ -363,7 +363,7 @@ jobs:
           file: ./packages/indexer/Dockerfile
           push: false
           load: true
-          tags: scout-off-indexer:ci
+          tags: five-set-indexer:ci
 
       - name: Build mock-api image
         uses: docker/build-push-action@v6
@@ -372,7 +372,7 @@ jobs:
           file: ./docker/mock-api/Dockerfile
           push: false
           load: true
-          tags: scout-off-mock-api:ci
+          tags: five-set-mock-api:ci
 
       - name: Build mock-rpc image
         uses: docker/build-push-action@v6
@@ -381,7 +381,7 @@ jobs:
           file: ./docker/mock-rpc/Dockerfile
           push: false
           load: true
-          tags: scout-off-mock-rpc:ci
+          tags: five-set-mock-rpc:ci
 
   e2e:
     # Playwright suite (e2e/). Boots the Next.js dev server itself through
@@ -571,3 +571,4 @@ jobs:
         run: |
           echo "One or more bundle chunks exceed their size budget. See the summary above."
           exit 1
+

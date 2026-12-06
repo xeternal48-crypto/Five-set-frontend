@@ -6,7 +6,7 @@ const path = require('path');
 
 // Isolated database, as in referrals.test.js.
 const tmpDbPath = path.join(
-  fs.mkdtempSync(path.join(os.tmpdir(), 'scout-off-referral-limits-')),
+  fs.mkdtempSync(path.join(os.tmpdir(), 'five-set-referral-limits-')),
   'test.db',
 );
 process.env.DB_PATH = tmpDbPath;
@@ -160,3 +160,4 @@ test('self-redemption and double redemption are still rejected after normalizing
   });
   assert.equal(again.status, 404);
 });
+

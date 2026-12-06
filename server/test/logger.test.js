@@ -5,7 +5,7 @@ const os = require('os');
 const path = require('path');
 
 const tmpDbPath = path.join(
-  fs.mkdtempSync(path.join(os.tmpdir(), 'scout-off-backend-logger-test-')),
+  fs.mkdtempSync(path.join(os.tmpdir(), 'five-set-backend-logger-test-')),
   'test.db',
 );
 process.env.DB_PATH = tmpDbPath;
@@ -651,3 +651,4 @@ test('no raw console calls remain in server/src outside the logger', () => {
   walk(srcDir);
   assert.deepEqual(offenders, []);
 });
+

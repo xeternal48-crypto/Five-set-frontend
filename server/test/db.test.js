@@ -5,7 +5,7 @@ const os = require('os');
 const path = require('path');
 
 const tmpDir = fs.mkdtempSync(
-  path.join(os.tmpdir(), 'scout-off-backend-db-test-'),
+  path.join(os.tmpdir(), 'five-set-backend-db-test-'),
 );
 process.env.DB_PATH = path.join(tmpDir, 'nested', 'test.db');
 
@@ -58,3 +58,4 @@ test('db schema setup is idempotent and preserves existing data', () => {
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM academies').get().n, 1);
   db.close();
 });
+

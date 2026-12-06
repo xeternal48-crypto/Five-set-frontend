@@ -1,4 +1,4 @@
-# scout-off backend
+# five-set backend
 
 The off-chain data API depicted in the root README's architecture diagram
 ("Node.js API — Off-chain data & chat history"). This is where non-blockchain
@@ -44,7 +44,7 @@ npm start              # or `npm run dev` for auto-restart on file changes
 ```
 
 The server listens on `PORT` (default `4000`) and creates its SQLite
-database file at `DB_PATH` (default `server/data/scout-off.db`) on first
+database file at `DB_PATH` (default `server/data/five-set.db`) on first
 run — the `data/` directory is gitignored, same as the frontend's `.data/`.
 
 Point the frontend at it by setting `NEXT_PUBLIC_API_URL=http://localhost:4000`
@@ -132,3 +132,4 @@ root README diagram) should follow rather than reinventing bespoke storage:
   Next.js-route rate limiting (issue #677) doesn't carry over automatically
   now that requests go directly to this service. Worth adding here directly
   in a follow-up (e.g. `express-rate-limit`).
+

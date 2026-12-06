@@ -8,7 +8,7 @@ const path = require('path');
 const express = require('express');
 
 const tmpDbPath = path.join(
-  fs.mkdtempSync(path.join(os.tmpdir(), 'scout-off-client-ip-')),
+  fs.mkdtempSync(path.join(os.tmpdir(), 'five-set-client-ip-')),
   'test.db',
 );
 process.env.DB_PATH = tmpDbPath;
@@ -175,3 +175,4 @@ test('Turnstile sends req.ip as remoteip, never the forged header', async () => 
     delete process.env.TURNSTILE_SECRET_KEY;
   }
 });
+

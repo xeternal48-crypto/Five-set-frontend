@@ -227,9 +227,10 @@ title=$(sed -n 's/<!-- Title: \(.*\) -->/\1/p' \
     docs/pr-bodies/issue-1295.md | head -n1)
 
 gh pr create \
-  --repo scout-off/scout-off-frontend \
+  --repo five-set/five-set-frontend \
   --base main \
   --head <your-fork>:issue-1295 \
   --title "$title" \
   --body-file docs/pr-bodies/issue-1295.md
 ```
+

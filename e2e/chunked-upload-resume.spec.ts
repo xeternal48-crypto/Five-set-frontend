@@ -15,7 +15,7 @@ import { mockChunkedUploadApi } from './fixtures/mock-upload';
 
 const CHUNK_SIZE = 1024 * 1024; // lib/ipfs.ts CHUNK_SIZE_BYTES
 const TOTAL_CHUNKS = 5;
-const RESUME_KEY = 'scout-off:upload-resume';
+const RESUME_KEY = 'five-set:upload-resume';
 
 /** A 5 MB file whose leading bytes are a valid MP4 `ftyp` box. */
 function makeMp4(): Buffer {
@@ -122,3 +122,4 @@ test.describe('chunked highlight-reel upload', () => {
     ).toBeNull();
   });
 });
+

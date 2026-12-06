@@ -2,7 +2,7 @@
 /**
  * Contract tests (#1708): call the route handlers behind the generated client
  * and validate each response body against the schema that
- * openapi/scout-off-api.yaml declares for that path, method and status. Type
+ * openapi/five-set-api.yaml declares for that path, method and status. Type
  * generation alone cannot catch spec ↔ handler drift; these tests do.
  */
 import * as fs from 'fs';
@@ -28,7 +28,7 @@ interface SpecResponse {
 
 const spec = parse(
   fs.readFileSync(
-    path.join(__dirname, '../../openapi/scout-off-api.yaml'),
+    path.join(__dirname, '../../openapi/five-set-api.yaml'),
     'utf8',
   ),
 ) as {
@@ -229,3 +229,4 @@ describe('OpenAPI contract: /recently-viewed', () => {
     );
   });
 });
+

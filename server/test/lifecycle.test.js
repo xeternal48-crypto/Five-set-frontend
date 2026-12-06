@@ -170,10 +170,11 @@ test('the real db closes cleanly', () => {
   const fs = require('fs');
   const os = require('os');
   const path = require('path');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-off-lifecycle-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'five-set-lifecycle-'));
   process.env.DB_PATH = path.join(dir, 'test.db');
   const db = require('../src/db');
   assert.equal(db.open, true);
   db.close();
   assert.equal(db.open, false);
 });
+

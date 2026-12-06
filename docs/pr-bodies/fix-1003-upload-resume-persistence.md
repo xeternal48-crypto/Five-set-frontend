@@ -31,7 +31,7 @@ session lifetime:
 
 | Export                   | Purpose                                                                              |
 | ------------------------ | ------------------------------------------------------------------------------------ |
-| `UPLOAD_RESUME_KEY`      | `'scout-off:upload-resume'` — single storage key                                     |
+| `UPLOAD_RESUME_KEY`      | `'five-set:upload-resume'` — single storage key                                     |
 | `SESSION_TTL_MS`         | `2 * 60 * 60 * 1000` — mirrors `chunkedUploadStore.ts`                               |
 | `PersistedUploadState`   | Interface: `sessionId`, `filename`, `fileSize`, `fileType`, `totalChunks`, `savedAt` |
 | `saveResumeState(state)` | Writes a `PersistedUploadState` to `localStorage`                                    |
@@ -105,3 +105,4 @@ unchanged public API. New behaviour to cover in follow-up tests:
 - Graceful degradation: ✅ `localStorage` failures are swallowed — upload
   still works without persistence.
 - No new dependencies.
+

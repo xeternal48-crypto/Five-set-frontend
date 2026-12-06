@@ -1,6 +1,6 @@
-> **Historical archive.** This was an early-project task list and is no longer maintained. Items marked open here (e.g. #26, #27) have since been resolved. The live tracker is [GitHub Issues](https://github.com/scout-off/scout-off-frontend/issues).
+> **Historical archive.** This was an early-project task list and is no longer maintained. Items marked open here (e.g. #26, #27) have since been resolved. The live tracker is [GitHub Issues](https://github.com/five-set/five-set-frontend/issues).
 
-# ScoutOff Frontend — GitHub Issues
+# FiveSet Frontend — GitHub Issues
 
 30 issues covering key gaps in the frontend. Ready to copy into GitHub Issues.
 
@@ -559,3 +559,4 @@ Component tests cover UI primitives and form components well, but no tests exist
 - [ ] Covers: prerequisites (Node, Rust, Stellar CLI, Freighter), `.env.local` setup, testnet account funding via Friendbot, contract deployment, backend API startup, frontend `npm run dev`
 - [ ] Common errors and their solutions documented (missing env vars, unfunded account, wrong network)
 - [ ] `CONTRIBUTING.md` links to the new guide
+

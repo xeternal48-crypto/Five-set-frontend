@@ -70,19 +70,19 @@ cargo install stellar-cli --locked
 
 ### 1. Clone repositories
 
-The contracts live in a separate `scout-off-contracts` repository, expected as a sibling directory.
+The contracts live in a separate `five-set-contracts` repository, expected as a sibling directory.
 
 ```bash
-git clone https://github.com/scout-off/scout-off-frontend.git
-git clone https://github.com/scout-off/scout-off-contracts.git
+git clone https://github.com/five-set/five-set-frontend.git
+git clone https://github.com/five-set/five-set-contracts.git
 ```
 
 Your directory layout should be:
 
 ```
 projects/
-├── scout-off-frontend/
-└── scout-off-contracts/
+├── five-set-frontend/
+└── five-set-contracts/
 ```
 
 ### 2. Install frontend dependencies
@@ -90,7 +90,7 @@ projects/
 The project pins its Node.js version in `.nvmrc` (currently `24`). If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use` in the project root to switch to the pinned version automatically. If you don't have that version installed yet, run `nvm install` instead — it will read `.nvmrc` and install the correct version for you.
 
 ```bash
-cd scout-off-frontend
+cd five-set-frontend
 # Switch to (or install) the pinned Node version from .nvmrc:
 nvm use        # or: nvm install
 npm install
@@ -131,7 +131,7 @@ node scripts/validate-env.js
 
 Expected output: `✓ All N env vars declared in .env.example`
 
-**SEP-10 origin allow-list:** `SEP10_ALLOWED_ORIGINS` can be left blank for local dev — `app/api/auth/sep10/route.ts` falls back to `http://<NEXT_PUBLIC_DOMAIN>` (default `http://localhost:3000`) when `NODE_ENV !== 'production'`. It **must** be set before deploying to any non-local environment: a comma-separated list of full origins allowed to call the SEP-10 POST endpoint, e.g. `SEP10_ALLOWED_ORIGINS=https://scoutoff.app,https://www.scoutoff.app`. In production, if this (and `NEXT_PUBLIC_BASE_URL`, honored as a convenience single-origin entry) are both unset, the route fails closed with `403` rather than trusting the request's own `Host` header.
+**SEP-10 origin allow-list:** `SEP10_ALLOWED_ORIGINS` can be left blank for local dev — `app/api/auth/sep10/route.ts` falls back to `http://<NEXT_PUBLIC_DOMAIN>` (default `http://localhost:3000`) when `NODE_ENV !== 'production'`. It **must** be set before deploying to any non-local environment: a comma-separated list of full origins allowed to call the SEP-10 POST endpoint, e.g. `SEP10_ALLOWED_ORIGINS=https://FiveSet.app,https://www.FiveSet.app`. In production, if this (and `NEXT_PUBLIC_BASE_URL`, honored as a convenience single-origin entry) are both unset, the route fails closed with `403` rather than trusting the request's own `Host` header.
 
 ### 4. Create and fund a Stellar testnet account
 
@@ -159,16 +159,16 @@ This deposits 10,000 testnet XLM into your account.
 ### 5. Build and deploy smart contracts
 
 ```bash
-cd ../scout-off-contracts
+cd ../five-set-contracts
 
 # Build optimized WASM
 cargo build --target wasm32-unknown-unknown --release
 stellar contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/scout_off.wasm
+  --wasm target/wasm32-unknown-unknown/release/five_set.wasm
 
 # Deploy to testnet
 stellar contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/scout_off.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/five_set.optimized.wasm \
   --source deployer \
   --network testnet
 ```
@@ -222,7 +222,7 @@ If you don't have the backend running, you can still browse the UI and interact 
 ### 9. Start the frontend
 
 ```bash
-cd scout-off-frontend
+cd five-set-frontend
 npm run dev
 ```
 
@@ -237,3 +237,4 @@ Open **http://localhost:3000** in your browser.
 5. The app will perform SEP-10 authentication — this requests a signature from your wallet.
 
 ---
+

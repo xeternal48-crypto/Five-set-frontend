@@ -1,16 +1,16 @@
 openapi: 3.1.0
 info:
-  title: ScoutOff Frontend API
+  title: FiveSet Frontend API
   description: |
-    Same-origin Next.js API routes that back the ScoutOff client dashboard.
+    Same-origin Next.js API routes that back the FiveSet client dashboard.
     All routes are cookie-authenticated (SEP-10 session cookie) unless noted.
     This document is the source of truth from which the TypeScript client is
     generated — see `scripts/generate-api-client.ts` and the `generate:api`
     npm script.
   version: 1.0.0
   contact:
-    name: ScoutOff Engineering
-    url: https://github.com/scout-off/scout-off-frontend
+    name: FiveSet Engineering
+    url: https://github.com/five-set/five-set-frontend
 
 servers:
   - url: /api
@@ -1266,3 +1266,4 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+

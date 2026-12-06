@@ -5,7 +5,7 @@ const os = require('os');
 const path = require('path');
 
 const tmpDbPath = path.join(
-  fs.mkdtempSync(path.join(os.tmpdir(), 'scout-off-backend-turnstile-test-')),
+  fs.mkdtempSync(path.join(os.tmpdir(), 'five-set-backend-turnstile-test-')),
   'test.db',
 );
 process.env.DB_PATH = tmpDbPath;
@@ -79,3 +79,4 @@ test('POST /referrals/generate succeeds when turnstile verification passes', asy
   assert.equal(res.status, 201);
   assert.equal(res.body.scoutWallet, 'GSCOUT_Z');
 });
+

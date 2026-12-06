@@ -17,15 +17,15 @@ import {
 describe('storageKeys — exported values', () => {
   describe('device-scoped keys (localStorage, shared across wallets)', () => {
     it('THEME_STORAGE_KEY has the correct value', () => {
-      expect(THEME_STORAGE_KEY).toBe('scoutoff_theme_preference');
+      expect(THEME_STORAGE_KEY).toBe('FiveSet_theme_preference');
     });
 
     it('CURRENCY_PREFERENCE_KEY has the correct value', () => {
-      expect(CURRENCY_PREFERENCE_KEY).toBe('scoutoff_currency_preference');
+      expect(CURRENCY_PREFERENCE_KEY).toBe('FiveSet_currency_preference');
     });
 
     it('COOKIE_CONSENT_KEY has the correct value', () => {
-      expect(COOKIE_CONSENT_KEY).toBe('scoutoff:cookie-consent');
+      expect(COOKIE_CONSENT_KEY).toBe('FiveSet:cookie-consent');
     });
 
     it('READ_RECEIPTS_ENABLED_KEY has the correct value', () => {
@@ -33,7 +33,7 @@ describe('storageKeys — exported values', () => {
     });
 
     it('REMEMBERED_ADDRESSES_KEY has the correct value', () => {
-      expect(REMEMBERED_ADDRESSES_KEY).toBe('scoutoff:remembered_addresses');
+      expect(REMEMBERED_ADDRESSES_KEY).toBe('FiveSet:remembered_addresses');
     });
   });
 
@@ -43,36 +43,36 @@ describe('storageKeys — exported values', () => {
     });
 
     it('SESSION_EXPIRY_KEY has the correct value', () => {
-      expect(SESSION_EXPIRY_KEY).toBe('scoutoff:session_expiry');
+      expect(SESSION_EXPIRY_KEY).toBe('FiveSet:session_expiry');
     });
 
     it('SESSION_INVALIDATED_KEY has the correct value', () => {
-      expect(SESSION_INVALIDATED_KEY).toBe('scoutoff:session-invalidated');
+      expect(SESSION_INVALIDATED_KEY).toBe('FiveSet:session-invalidated');
     });
 
     it('RECENTLY_VIEWED_KEY has the correct value', () => {
-      expect(RECENTLY_VIEWED_KEY).toBe('scoutoff_recently_viewed');
+      expect(RECENTLY_VIEWED_KEY).toBe('FiveSet_recently_viewed');
     });
 
     it('BLOCKED_USERS_KEY has the correct value', () => {
-      expect(BLOCKED_USERS_KEY).toBe('scoutoff_blocked_users');
+      expect(BLOCKED_USERS_KEY).toBe('FiveSet_blocked_users');
     });
 
     it('UPLOAD_RESUME_KEY has the correct value', () => {
-      expect(UPLOAD_RESUME_KEY).toBe('scout-off:upload-resume');
+      expect(UPLOAD_RESUME_KEY).toBe('five-set:upload-resume');
     });
   });
 
   describe('session-scoped keys (sessionStorage, cleared on tab close)', () => {
     it('CONTRACT_PAUSED_DISMISSED_KEY has the correct value', () => {
       expect(CONTRACT_PAUSED_DISMISSED_KEY).toBe(
-        'scoutoff:contractPausedDismissed',
+        'FiveSet:contractPausedDismissed',
       );
     });
 
     it('CONFIG_WARNING_DISMISSED_KEY has the correct value', () => {
       expect(CONFIG_WARNING_DISMISSED_KEY).toBe(
-        'scoutoff:configWarningDismissed',
+        'FiveSet:configWarningDismissed',
       );
     });
   });
@@ -107,3 +107,4 @@ describe('storageKeys — exported values', () => {
     });
   });
 });
+

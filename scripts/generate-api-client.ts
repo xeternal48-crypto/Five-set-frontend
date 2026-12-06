@@ -2,7 +2,7 @@
 /**
  * generate-api-client.ts (#1475)
  *
- * Reads openapi/scout-off-api.yaml and emits a typed TypeScript client into
+ * Reads openapi/five-set-api.yaml and emits a typed TypeScript client into
  * lib/generated/apiClient.ts.  The generated file replaces the hand-written
  * fetch wrappers (watchlistClient.ts, savedSearchClient.ts, …) with
  * compile-time–linked stubs that share their request/response shapes with the
@@ -18,7 +18,7 @@
  *   it peers on typescript ^5 and the repo is on typescript 6, so listing it
  *   breaks `npm ci` with ERESOLVE.
  *   The generated types in lib/generated/apiTypes.ts come from:
- *     npx --yes openapi-typescript@7.4.4 openapi/scout-off-api.yaml -o lib/generated/apiTypes.ts
+ *     npx --yes openapi-typescript@7.4.4 openapi/five-set-api.yaml -o lib/generated/apiTypes.ts
  *
  * This script emits the lightweight runtime client on top of those types.
  * See docs below for the migration plan from the hand-written clients.
@@ -29,7 +29,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 const ROOT = path.resolve(__dirname, '..');
-const SPEC = path.join(ROOT, 'openapi', 'scout-off-api.yaml');
+const SPEC = path.join(ROOT, 'openapi', 'five-set-api.yaml');
 const GEN_DIR = path.join(ROOT, 'lib', 'generated');
 const TYPES_OUT = path.join(GEN_DIR, 'apiTypes.ts');
 const CLIENT_OUT = path.join(GEN_DIR, 'apiClient.ts');
@@ -75,11 +75,11 @@ if (!isDry) {
 const CLIENT_SOURCE = `/**
  * ⚠️  AUTO-GENERATED — DO NOT EDIT BY HAND.
  *
- * Source: openapi/scout-off-api.yaml
+ * Source: openapi/five-set-api.yaml
  * Generator: scripts/generate-api-client.ts
  * Regenerate: npm run generate:api
  *
- * Typed client stubs for every operation defined in the ScoutOff OpenAPI spec.
+ * Typed client stubs for every operation defined in the FiveSet OpenAPI spec.
  * Request/response shapes are imported from lib/generated/apiTypes.ts, which
  * is also generated from the same spec, so both sides stay in sync.
  *
@@ -526,3 +526,4 @@ if (isDry) {
 }
 
 console.log('[generate-api-client] Done.');
+

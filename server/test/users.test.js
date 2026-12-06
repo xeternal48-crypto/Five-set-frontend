@@ -5,7 +5,7 @@ const os = require('os');
 const path = require('path');
 
 const tmpDbPath = path.join(
-  fs.mkdtempSync(path.join(os.tmpdir(), 'scout-off-backend-test-')),
+  fs.mkdtempSync(path.join(os.tmpdir(), 'five-set-backend-test-')),
   'test.db',
 );
 process.env.DB_PATH = tmpDbPath;
@@ -127,3 +127,4 @@ test('exports and deletes sponsorship waitlist entries by email', async () => {
   });
   assert.deepEqual(await res.json(), { removed: 1 });
 });
+
